@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C & C++ Programming Mastery Bootcamp | CodeCraft Academy</title>
+    <meta name="description"
+        content="Master C & C++ from scratch. 10 structured units, projects, certificates, and placement preparation with Ashish Kumar Anand.">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/png" href="./logo.png">
+    <style>
+        /* Theme Variables Management */
+        :root,
+        [data-theme="light"] {
+            --bg-base: #f8fafc;
+            --bg-card: rgba(255, 255, 255, 0.8);
+            --border-glass: rgba(15, 23, 42, 0.08);
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --primary: #0284c7;
+            --secondary: #4f46e5;
+            --primary-glow: rgba(2, 132, 199, 0.1);
+            --gradient-main: linear-gradient(135deg, #0284c7 0%, #4f46e5 100%);
+            --nav-bg: rgba(248, 250, 252, 0.85);
+            --cert-bg: #ffffff;
+            --cert-border: #e2e8f0;
+        }
+
+        [data-theme="dark"] {
+            --bg-base: #070b19;
+            --bg-card: rgba(15, 23, 42, 0.6);
+            --border-glass: rgba(255, 255, 255, 0.08);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --primary: #38bdf8;
+            --secondary: #818cf8;
+            --primary-glow: rgba(56, 189, 248, 0.15);
+            --gradient-main: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+            --nav-bg: rgba(7, 11, 25, 0.85);
+            --cert-bg: #0b0f19;
+            --cert-border: #1e293b;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Glassmorphism Styling */
+        .glass-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-glass);
+            border-radius: 16px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05), 0 0 15px var(--primary-glow);
+            border-color: var(--primary);
+        }
+
+        .text-gradient {
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .navbar {
+            background: var(--nav-bg) !important;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border-glass);
+            z-index: 1050;
+        }
+
+        .btn-premium {
+            background: var(--gradient-main);
+            color: #ffffff !important;
+            border: none;
+            padding: 12px 28px;
+            font-weight: 600;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px var(--primary-glow);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-premium:hover {
+            transform: scale(1.02);
+            box-shadow: 0 6px 20px rgba(2, 132, 199, 0.3);
+        }
+
+        /* Accordion Style Overrides */
+        .accordion-item {
+            background: var(--bg-card) !important;
+            border: 1px solid var(--border-glass) !important;
+            margin-bottom: 12px;
+            border-radius: 12px !important;
+            overflow: hidden;
+        }
+
+        .accordion-button {
+            background: transparent !important;
+            color: var(--text-main) !important;
+            font-weight: 600;
+            box-shadow: none !important;
+        }
+
+        .accordion-button:not(.collapsed) {
+            color: var(--primary) !important;
+            border-bottom: 1px solid var(--border-glass);
+        }
+
+        /* Certificate Mockup Canvas */
+        .cert-mockup {
+            background: var(--cert-bg);
+            border: 8px double var(--cert-border);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+
+        /* Theme Toggle Button CSS */
+        .theme-toggle-btn {
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 50%;
+            border: 1px solid var(--border-glass);
+            background: var(--bg-card);
+            color: var(--text-main);
+            transition: all 0.3s ease;
+        }
+
+        /* Interactive Timeline decoration */
+        .roadmap-timeline {
+            border-left: 2px solid var(--primary);
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .roadmap-step {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .roadmap-step::before {
+            content: '';
+            position: absolute;
+            left: -27px;
+            top: 4px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--primary);
+        }
+
+        .countdown-box {
+            display: flex;
+            gap: 8px;
+            margin: 15px 0;
+        }
+
+        .countdown-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            padding: 8px 12px;
+            border-radius: 6px;
+            text-align: center;
+            min-width: 60px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3" href="#"><i
+                    class="fa-solid fa-code text-gradient me-2"></i>CodeCraft</a>
+            <div class="d-flex align-items-center order-lg-last gap-2">
+                <a class="btn btn-premium btn-sm d-none d-sm-inline-block" href="#register">Register Now</a>
+            </div>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto gap-2 me-3">
+                    <li class="nav-item"><a class="nav-link" href="#why-us">Why Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#curriculum">Syllabus</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#certificate">Certificate</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="py-5 text-center text-lg-start position-relative">
+        <div class="container py-4">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-7" data-aos="fade-right">
+                    <span class="badge bg-primary bg-opacity-10 text-primary mb-3 px-3 py-2 rounded-pill fw-bold">🚀
+                        Live Online + Recordings Batch</span>
+                    <h1 class="display-4 fw-bold mb-3">C & C++ Programming <br><span class="text-gradient">Mastery
+                            Bootcamp</span></h1>
+                    <p class="lead text-muted mb-4">
+                        Master Programming from Scratch, Build Real Projects, Prepare for Placements, Crack Technical
+                        Interviews, and Build a Strong Foundation for DSA and Software Development.
+                    </p>
+
+                    <div class="row g-3 mb-4 text-start" style="font-size: 0.95rem;">
+                        <div class="col-sm-6"><i class="fa-solid fa-check text-success me-2"></i>60 Hours Live Classes
+                        </div>
+                        <div class="col-sm-6"><i class="fa-solid fa-check text-success me-2"></i>Daily 6:00 PM – 7:00 PM
+                        </div>
+                        <div class="col-sm-6"><i class="fa-solid fa-check text-success me-2"></i>Language: Hindi +
+                            English Mix</div>
+                        <div class="col-sm-6"><i class="fa-solid fa-check text-success me-2"></i> Duration: July
+                            06 - September 25 </div>
+                    </div>
+
+                    <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-3">
+                        <a href="#register" class="btn btn-premium px-4 py-3 fs-5">Express Interest Now</a>
+                        <a href="#curriculum"
+                            class="btn btn-outline-secondary px-4 py-3 fs-5 text-current border-secondary border-opacity-20">View
+                            Course Units</a>
+                    </div>
+                </div>
+                <div class="col-lg-5" data-aos="fade-left">
+                    <div class="glass-card p-4 font-monospace shadow-sm"
+                        style="background: var(--bg-card); font-size: 0.85rem;">
+                        <div class="d-flex gap-1 mb-3">
+                            <span class="bg-danger rounded-circle d-inline-block"
+                                style="width:10px; height:10px;"></span>
+                            <span class="bg-warning rounded-circle d-inline-block"
+                                style="width:10px; height:10px;"></span>
+                            <span class="bg-success rounded-circle d-inline-block"
+                                style="width:10px; height:10px;"></span>
+                        </div>
+                        <p class="mb-1 text-primary">// Simple, clean code learning structure</p>
+                        <p class="mb-1 text-success">#include &lt;iostream&gt;</p>
+                        <p class="mb-1"><span class="text-danger">int</span> main() {</p>
+                        <p class="mb-1">&nbsp;&nbsp;&nbsp;&nbsp;std::cout &lt;&lt; <span class="text-warning">"Hello
+                                Future C++ Programmer!"</span>;</p>
+                        <p class="mb-1">&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">return</span> 0;</p>
+                        <p class="mb-0">}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="why-us" class="py-5 bg-light bg-opacity-50" style="background-color: rgba(0,0,0,0.01);">
+        <div class="container py-3">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="fw-bold">Why Should You Learn <span class="text-gradient">C & C++?</span></h2>
+                <p class="text-muted">The core foundation for structural thinking and cracking technical rounds.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="fade-up">
+                    <div class="glass-card p-4 h-100">
+                        <h5><i class="fa-solid fa-cubes text-primary me-2"></i> Foundation of Coding</h5>
+                        <p class="text-muted mb-0 text-sm">Teaches you logic building and how memory management works
+                            under the hood.</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="glass-card p-4 h-100">
+                        <h5><i class="fa-solid fa-briefcase text-primary me-2"></i> Essential for Placements</h5>
+                        <p class="text-muted mb-0 text-sm">Most placement exams require clean command over syntax speed
+                            and debugging analysis.</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="glass-card p-4 h-100">
+                        <h5><i class="fa-solid fa-sitemap text-primary me-2"></i> Required for DSA</h5>
+                        <p class="text-muted mb-0 text-sm">Pointers and structural models make writing complex Data
+                            Structures clear.</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up">
+                    <div class="glass-card p-4 h-100">
+                        <h5><i class="fa-solid fa-gamepad text-primary me-2"></i> Used in Game Development</h5>
+                        <p class="text-muted mb-0 text-sm">Powers modern AAA game frameworks because it handles computer
+                            memory fast.</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="glass-card p-4 h-100">
+                        <h5><i class="fa-solid fa-microchip text-primary me-2"></i> Embedded & IoT Systems</h5>
+                        <p class="text-muted mb-0 text-sm">Runs inside electronic hardware controllers and automotive
+                            computing panels.</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="glass-card p-4 h-100">
+                        <h5><i class="fa-solid fa-terminal text-primary me-2"></i> Operating Systems</h5>
+                        <p class="text-muted mb-0 text-sm">Core systems like Windows, Linux, and Mac are written
+                            directly in C/C++ variants.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="curriculum" class="py-5">
+        <div class="container py-3">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="fw-bold">Course <span class="text-gradient">Syllabus</span></h2>
+
+            </div>
+
+            <div class="row">
+                <div class="col-lg-9 mx-auto">
+                    <div class="accordion" id="syllabusAccordion" data-aos="fade-up">
+
+                        <div class="bg-primary bg-opacity-10 p-2 rounded mb-3 fw-bold text-primary"><i
+                                class="fa-solid  me-2"></i>Part 1: Foundational C Language (Units 1 - 5)</div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#u1">Unit 1: Programming Fundamentals & C
+                                    Basics</button></h3>
+                            <div id="u1" class="accordion-collapse collapse" data-bs-parent="#syllabusAccordion">
+                                <div class="accordion-body">How computers read code, setting up software editors,
+                                    variable naming, keywords, basic data types, inputs with <code>scanf</code> and
+                                    outputs with <code>printf</code>.</div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#u2">Unit 2: Decision Making, Operators &
+                                    Loops</button></h3>
+                            <div id="u2" class="accordion-collapse collapse" data-bs-parent="#syllabusAccordion">
+                                <div class="accordion-body">Using arithmetic/logical operators, controlling logic with
+                                    If-Else paths, Switch-Case choices, and repeating tasks smoothly with For, While,
+                                    and Do-While loops.</div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#u3">Unit 3: Functions & Modular
+                                    Coding</button></h3>
+                            <div id="u3" class="accordion-collapse collapse" data-bs-parent="#syllabusAccordion">
+                                <div class="accordion-body">Breaking large text files into simple reusable function
+                                    blocks, understanding arguments, return statements, local scope variables, and
+                                    simple recursion.</div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#u4">Unit 4: Arrays, Strings &
+                                    Structures</button></h3>
+                            <div id="u4" class="accordion-collapse collapse" data-bs-parent="#syllabusAccordion">
+                                <div class="accordion-body">Storing multiple values inside 1D/2D arrays, basic character
+                                    text handling using strings, and grouping different variables under a single name
+                                    using Structures.</div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#u5">Unit 5: Pointers, Memory Allocation &
+                                    File Work</button></h3>
+                            <div id="u5" class="accordion-collapse collapse" data-bs-parent="#syllabusAccordion">
+                                <div class="accordion-body">Understanding direct hardware memory tracking with Pointers,
+                                    dynamic storage allocation arrays using <code>malloc</code>, and reading/writing
+                                    structural log files on your system disk.</div>
+                            </div>
+                        </div>
+
+                        <div class="bg-success bg-opacity-10 p-2 rounded my-3 fw-bold text-success"><i
+                                class="fa-solid  me-2"></i>Part 2: Object Oriented C++ (Units 6 -
+                            10)
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#u6">Unit 6: Introduction to C++ &
+                                    Object-Oriented Style</button></h3>
+                            <div id="u6" class="accordion-collapse collapse" data-bs-parent="#syllabusAccordion">
+                                <div class="accordion-body">Moving from C syntax to C++ features, understanding I/O
+                                    streams with <code>cin</code>/<code>cout</code>, basic logic blocks, and modeling
+                                    real-world problems using basic Classes and Object blueprints.</div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#u7">Unit 7: Constructors, Destructors &
+                                    Encapsulation</button></h3>
+                            <div id="u7" class="accordion-collapse collapse" data-bs-parent="#syllabusAccordion">
+                                <div class="accordion-body">How objects initialize data automatically using
+                                    Constructors, cleaning up resources using Destructors, hiding critical information
+                                    variables via Access Modifiers (Private/Public).</div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#u8">Unit 8: Inheritance &
+                                    Polymorphism</button></h3>
+                            <div id="u8" class="accordion-collapse collapse" data-bs-parent="#syllabusAccordion">
+                                <div class="accordion-body">Reusing structural class templates via Single, Multiple and
+                                    Hierarchical Inheritance patterns. Overloading functional arguments and working with
+                                    Virtual functions.</div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#u9">Unit 9: Templates, Exception Handling
+                                    & Files in C++</button></h3>
+                            <div id="u9" class="accordion-collapse collapse" data-bs-parent="#syllabusAccordion">
+                                <div class="accordion-body">Writing reusable type-independent files with Templates,
+                                    processing software failures safely using Try/Catch blocks, and using
+                                    <code>ifstream</code>/<code>ofstream</code> for data handling.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#u10">Unit 10: Standard Template Library
+                                    (STL) & Interview Preparation</button></h3>
+                            <div id="u10" class="accordion-collapse collapse" data-bs-parent="#syllabusAccordion">
+                                <div class="accordion-body">Mastering modern ready-to-use collections (Vectors, Lists,
+                                    Stacks, Sets, and Maps), fundamental troubleshooting speed tips, tracking common
+                                    test errors, and preparing for top technical placement rounds.</div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-5 bg-light bg-opacity-20" style="background-color: rgba(0,0,0,0.01);">
+        <div class="container py-3">
+            <h2 class="fw-bold text-center mb-5"> Students Will Be Able To Build</h2>
+            <div class="row g-4 text-center">
+                <div class="col-md-4">
+                    <div class="glass-card p-4">
+                        <h6>Basic Level</h6>
+                        <h4 class="fw-bold text-primary">Utility Utilities Suite</h4>
+                        <p class="text-muted text-sm">Build operational systems like Calculators, Guessing Games, and
+                            Grade Calculators to form logic habits.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="glass-card p-4">
+                        <h6>Intermediate Level</h6>
+                        <h4 class="fw-bold text-primary">Enterprise Data Files</h4>
+                        <p class="text-muted text-sm">Build persistent, structured programs like Library Management,
+                            Staff Records tracking, and Bank Ledger tools.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="glass-card p-4">
+                        <h6>Comprehensive Module</h6>
+                        <h4 class="fw-bold text-primary">College Automation Portal</h4>
+                        <p class="text-muted text-sm">Use multi-class objects, pointers, references, and operational
+                            text logs to design an enterprise college tracking ecosystem.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5">
+        <div class="container">
+            <div class="glass-card p-4 p-md-5" data-aos="zoom-in">
+                <div class="row align-items-center g-4">
+                    <div class="col-md-3 text-center">
+                        <div
+                            style="width:140px; height:140px; border-radius:50%; background: var(--gradient-main); display:flex; align-items:center; justify-content:center; margin: 0 auto; color: white; font-size:3.5rem;">
+                            <i class=""><img src="./photo_of_aka.png" alt="" width="100%"></i>
+                        </div>
+                    </div>
+                    <div class="col-md-9">
+                        <h4>Ashish Kumar Anand</h4>
+                        <span class="badge bg-primary mb-2">Assistant Professor, Computer Science</span>
+                        <p class="text-muted text-sm">
+                            Passionate Computer Science educator dedicated to helping students master programming
+                            concepts through practical learning, real-world projects, and industry-oriented teaching
+                            methods. Experience fields include acting as a software developer, core researcher, and
+                            coding mentor.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="certificate" class="py-5">
+        <div class="container py-3">
+            <div class="text-center mb-4" data-aos="fade-up">
+                <h2 class="fw-bold">Dummy <span class="text-gradient">Certificate</span></h2>
+                <p class="text-muted">Type your name below to see your personalized digital award instantly.</p>
+                <div class="col-sm-5 mx-auto mb-3">
+                    <input type="text" id="certNameInput" class="form-control text-center shadow-sm"
+                        placeholder="Enter Student Name..." oninput="updateCertCanvasName(this.value)">
+                </div>
+            </div>
+
+            <div class="col-lg-8 mx-auto" data-aos="zoom-in">
+                <div class="cert-mockup text-center">
+                    <h4 class="fw-bold tracking-widest text-dark" style="font-family:serif; color:#1e293b !important;">
+                        CODECRAFT ACADEMY (Dummy Certificate)</h4>
+                    <span class="text-uppercase text-muted tracking-wider" style="font-size:0.75rem;">Credential of
+                        Merit Verification</span>
+                    <div class="my-4">
+                        <p class="mb-1 text-muted" style="font-style: italic;">This document proudly validates that</p>
+                        <h2 class="fw-bold text-gradient my-2" id="certStudentName"
+                            style="font-family: 'Plus Jakarta Sans', sans-serif;">[ Student Name ]</h2>
+                        <p class="text-muted px-4 text-sm" style="font-size: 0.9rem;">has successfully completed all
+                            requirements, active assessments, and unit exercises for the professional training program
+                        </p>
+                        <h5 class="fw-bold text-dark mt-2" style="color:#0f172a !important;">C & C++ Programming Mastery
+                            Bootcamp</h5>
+                    </div>
+                    <div class="d-flex justify-content-between text-muted border-top pt-3 px-3"
+                        style="font-size:0.75rem;">
+                        <div><strong>Mentor:</strong> Ashish Kumar Anand</div>
+                        <div><strong>ID:</strong> CCA-2026-MOCK</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="register" class="py-5 bg-light bg-opacity-40" style="background-color: rgba(0,0,0,0.01);">
+        <div class="container py-3">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-5" data-aos="fade-right">
+                    <h2 class="fw-bold">Step 1: Express Your Interest</h2>
+                    <p class="text-muted">
+                        Fill out this fast form to lock in your discount. After submitting, your data is logged into our
+                        student list. We will send the second payment and profile link to your email/WhatsApp inbox.
+                    </p>
+                    <div class="glass-card p-3 my-3">
+                        <div class="fw-bold">💰 Special Batch Offer: <span class="text-gradient fs-4">₹1,299</span>
+                            <span class="text-muted text-decoration-line-through small fs-6">₹4,999</span>
+                        </div>
+                        <div class="text-muted small fw-bold mt-1"><i class="fa-solid fa-calendar-days me-1"></i>
+                            Course Duration: July 06 - September 25 2026</div>
+                        <div class="text-danger small fw-bold mt-1"><i class="fa-solid fa-calendar-days me-1"></i> Last
+                            Date for Registration: June 25, 2026</div>
+                    </div>
+                    <div class="countdown-box">
+                        <div class="countdown-item"><span class="d-block fw-bold text-primary"
+                                id="cDays">00</span><small class="text-muted" style="font-size:0.65rem;">Days</small>
+                        </div>
+                        <div class="countdown-item"><span class="d-block fw-bold text-primary"
+                                id="cHours">00</span><small class="text-muted" style="font-size:0.65rem;">Hours</small>
+                        </div>
+                        <div class="countdown-item"><span class="d-block fw-bold text-primary"
+                                id="cMins">00</span><small class="text-muted" style="font-size:0.65rem;">Mins</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-7" data-aos="zoom-in">
+                    <div class="glass-card p-2 shadow"
+                        style="border: 1px solid rgba(2, 132, 199, 0.25); overflow: hidden; background: #ffffff; border-radius: 16px;">
+                        <iframe
+                            src="https://docs.google.com/forms/d/e/1FAIpQLScFPXllwvp_4tgT8ioJzrReoi2G5pv9dU4kDlez0ZJIA6wJGQ/viewform?embedded=true"
+                            width="100%" height="750" frameborder="0" marginheight="0" marginwidth="0"
+                            style="border-radius: 12px; display: block;">
+                            Loading registration panel...
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-4 border-top border-secondary border-opacity-10 text-center">
+        <div class="container text-muted small">
+            <p class="mb-1">&copy; 2026 CodeCraft Academy. Developed for Student Placement Preparedness.</p>
+            <p class="mb-0 text-xs text-muted" style="font-size:0.75rem;">All educational bootcamps are live-monitored.
+                Registration paths close on June 25, 2026.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
+    <script>
+        // Initialize Scroll Effects Configuration
+        AOS.init({ duration: 700, once: true });
+
+        // Light/Dark Theme Switch functionality
+        function toggleThemeSystem() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const targetTheme = (currentTheme === 'dark') ? 'light' : 'dark';
+
+            document.documentElement.setAttribute('data-theme', targetTheme);
+            const icon = document.getElementById('themeIcon');
+
+            if (targetTheme === 'dark') {
+                icon.className = 'fa-solid fa-sun';
+            } else {
+                icon.className = 'fa-solid fa-moon';
+            }
+        }
+
+        // Live update student name in mock certificate template preview
+        function updateCertCanvasName(val) {
+            const target = document.getElementById('certStudentName');
+            target.innerText = val.trim() === "" ? "[ Student Name ]" : val;
+        }
+
+        // Live Countdown Clock pointing to June 25, 2026
+        function initCountdownTimer() {
+            const targetDate = new Date("June 25, 2026 23:59:59").getTime();
+
+            function refreshClock() {
+                const now = new Date().getTime();
+                const difference = targetDate - now;
+
+                if (difference < 0) {
+                    document.getElementById('cDays').innerText = "00";
+                    document.getElementById('cHours').innerText = "00";
+                    document.getElementById('cMins').innerText = "00";
+                    clearInterval(clockInterval);
+                    return;
+                }
+
+                const d = Math.floor(difference / (1000 * 60 * 60 * 24));
+                const h = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const m = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+
+                document.getElementById('cDays').innerText = d.toString().padStart(2, '0');
+                document.getElementById('cHours').innerText = h.toString().padStart(2, '0');
+                document.getElementById('cMins').innerText = m.toString().padStart(2, '0');
+            }
+            refreshClock();
+            const clockInterval = setInterval(refreshClock, 60000); // refresh every minute
+        }
+        initCountdownTimer();
+    </script>
+</body>
+
+</html>
